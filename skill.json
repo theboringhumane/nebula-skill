@@ -1,0 +1,46 @@
+{
+  "name": "nebula",
+  "version": "1.0.0",
+  "description": "Intelligent reflection system that captures learnings and builds memory over time",
+  "author": "theboringhumane",
+  "license": "MIT",
+  "type": "global",
+  "main": "nebula.md",
+  "triggers": [
+    "/nebula",
+    "what did we learn",
+    "reflect on this",
+    "capture learnings"
+  ],
+  "hooks": {
+    "suggested": {
+      "on_assistant_stop": {
+        "command": "echo 'Consider: /nebula to capture learnings'",
+        "description": "Remind to reflect after work"
+      }
+    }
+  },
+  "memory_types": [
+    "user",
+    "feedback",
+    "project",
+    "reference"
+  ],
+  "tags": [
+    "memory",
+    "learning",
+    "reflection",
+    "context",
+    "intelligence",
+    "productivity"
+  ],
+  "repository": "https://github.com/theboringhumane/nebula-skill",
+  "requires": {
+    "claude-code": ">=1.0.0",
+    "features": ["memory"]
+  },
+  "installation": {
+    "global": "cp nebula.md ~/.claude/skills/",
+    "symlink": "ln -s $(pwd)/nebula.md ~/.claude/skills/nebula.md"
+  }
+}
