@@ -1,7 +1,7 @@
 ---
 name: nebula
 description: Intelligent reflection system that captures learnings and builds memory over time
-version: 1.0.0
+version: 1.0.1
 author: theboringhumane
 trigger: Manual invocation (/nebula) or after significant work completion
 global: true
@@ -155,7 +155,7 @@ A nebula is a stellar nursery where new stars are born from gas and dust. Simila
 
 ## Version
 
-1.0.0 - Initial release
+1.0.1 - Plugin-based installation with immediate availability
 
 ## License
 

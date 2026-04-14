@@ -1,0 +1,11 @@
+{
+  "name": "nebula",
+  "version": "1.0.1",
+  "description": "Intelligent reflection system that captures learnings and builds memory over time",
+  "skills": [
+    {
+      "name": "nebula",
+      "path": "../nebula.md"
+    }
+  ]
+}

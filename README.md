@@ -17,12 +17,45 @@ Nebula automatically captures insights, learnings, and context from your Claude 
 
 ### Installation
 
+**Automated (Recommended)**
+
 ```bash
-# Clone or download to your Claude skills directory
+# Clone the repository
+git clone https://github.com/theboringhumane/nebula-skill.git
+cd nebula-skill
+
+# Run installer (requires jq)
+./install.sh
+```
+
+The installer:
+- Copies `nebula.md` to `~/.claude/skills/`
+- Registers nebula as a plugin in `~/.claude/settings.json`
+- Makes `/nebula` available immediately (no restart needed)
+
+**Manual Installation**
+
+If you prefer manual setup or don't have `jq`:
+
+```bash
+# Copy skill file
 cp nebula.md ~/.claude/skills/
 
-# Or symlink for development
-ln -s ~/Projects/skills/nebula/nebula.md ~/.claude/skills/nebula.md
+# Restart Claude Code to load the skill
+# OR add to settings.json:
+{
+  "extraKnownMarketplaces": {
+    "nebula-local": {
+      "source": {
+        "source": "directory",
+        "path": "/path/to/nebula-skill"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "nebula@nebula-local": true
+  }
+}
 ```
 
 ### Usage
@@ -107,6 +140,10 @@ Learnings captured:
 
 - Claude Code CLI, Desktop, Web, or IDE extension
 - Memory system enabled (default in Claude Code)
+- `jq` (for automated installation) - Install with:
+  - macOS: `brew install jq`
+  - Linux: `apt-get install jq` or `yum install jq`
+  - Windows: Download from [stedolan.github.io/jq](https://stedolan.github.io/jq/)
 
 ## How It Works
 
